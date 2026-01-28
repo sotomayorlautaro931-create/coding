@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Traductor de YouTube a Español LATAM</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header>
+        <p class="eyebrow">Demo</p>
+        <h1>Traductor de videos de YouTube</h1>
+        <p>
+          Pega el enlace del video, selecciona el idioma original y obtén un flujo listo
+          para traducir a español latinoamericano con subtítulos.
+        </p>
+      </header>
+
+      <section class="card">
+        <form id="translatorForm">
+          <label>
+            Enlace de YouTube
+            <input
+              type="url"
+              name="youtubeUrl"
+              placeholder="https://www.youtube.com/watch?v=..."
+              required
+            />
+            <span class="helper">También puedes pegar enlaces cortos como https://youtu.be/</span>
+          </label>
+
+          <div class="grid">
+            <label>
+              Idioma original
+              <select name="sourceLang">
+                <option value="auto">Detectar automáticamente</option>
+                <option value="en">Inglés</option>
+                <option value="pt">Portugués</option>
+                <option value="fr">Francés</option>
+                <option value="de">Alemán</option>
+                <option value="ja">Japonés</option>
+              </select>
+            </label>
+
+            <label>
+              Idioma de destino
+              <select name="targetLang">
+                <option value="es-419">Español LATAM</option>
+                <option value="es-MX">Español (México)</option>
+                <option value="es-CO">Español (Colombia)</option>
+                <option value="es-AR">Español (Argentina)</option>
+              </select>
+            </label>
+          </div>
+
+          <label class="checkbox">
+            <input type="checkbox" name="includeSubtitles" checked />
+            Añadir subtítulos sincronizados (SRT/VTT)
+          </label>
+
+          <button type="submit">Traducir video</button>
+        </form>
+      </section>
+
+      <section class="card" id="previewCard" hidden>
+        <h2>Vista previa del video</h2>
+        <p class="muted">
+          El video se mostrará aquí con el audio original. La traducción se simula y puede
+          integrarse con proveedores reales en el backend.
+        </p>
+        <div class="video-wrapper">
+          <iframe
+            id="videoPlayer"
+            title="Vista previa del video"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen
+          ></iframe>
+        </div>
+      </section>
+
+      <section class="card" id="resultCard" hidden>
+        <h2>Resultado</h2>
+        <div class="result" id="result"></div>
+      </section>
+
+      <section class="card steps">
+        <h2>Flujo sugerido</h2>
+        <ol>
+          <li>Extraer audio del video.</li>
+          <li>Transcribir el audio y detectar idioma.</li>
+          <li>Traducir la transcripción a español LATAM.</li>
+          <li>Generar nueva pista de voz con TTS.</li>
+          <li>Crear subtítulos y sincronizarlos.</li>
+          <li>Renderizar el video final.</li>
+        </ol>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
